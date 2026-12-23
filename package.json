@@ -15,27 +15,26 @@
     "typecheck": "react-router typegen && tsc"
   },
   "dependencies": {
-    "@react-router/node": "^7.0.2",
-    "@react-router/serve": "^7.0.2",
+    "@react-router/node": "^7.6.3",
+    "@react-router/serve": "^7.6.3",
     "clsx": "^2.1.1",
     "immer": "^10.1.1",
     "isbot": "^5.1.17",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router": "^7.0.2",
+    "react-router": "^7.6.3",
     "sonner": "^1.7.0",
     "tailwind-merge": "^2.5.5"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20241202.0",
-    "@hiogawa/vite-node-miniflare": "^0.1.1",
-    "@react-router/dev": "^7.0.2",
+    "@react-router/dev": "^7.6.3",
     "@types/node": "^22.10.1",
     "@types/react": "^18.0.28",
     "@types/react-dom": "^18.0.11",
     "@typescript-eslint/eslint-plugin": "^5.57.1",
     "@typescript-eslint/parser": "^5.57.1",
-    "@vitejs/plugin-react-swc": "^3.0.0",
+    "@vitejs/plugin-react-swc": "^3.7.2",
     "autoprefixer": "^10.4.14",
     "cross-env": "^7.0.3",
     "eslint": "^8.38.0",
@@ -44,8 +43,11 @@
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.15",
     "typescript": "^5.6.3",
-    "vite": "^5.4.11",
+    "vite": "^6.4.6",
     "vite-tsconfig-paths": "^5.0.1",
     "wrangler": "3.102.0"
+  },
+  "resolutions": {
+    "vite": "6.4.6"
   }
 }

@@ -1,5 +1,11 @@
 import { useSyncExternalStore, useCallback, useState } from "react";
 
+declare global {
+  interface WindowEventMap {
+    ENTER_KEY_ACTION: CustomEvent<Record<"word", string>>;
+  }
+}
+
 // const listeners = [] as (() => void)[];
 const emptyListeners = new Map();
 const getServerSnapshot = () => {
