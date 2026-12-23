@@ -1,7 +1,5 @@
-import { vitePluginViteNodeMiniflare } from "@hiogawa/vite-node-miniflare";
+import { cloudflareDevProxy } from "@react-router/dev/vite/cloudflare";
 import { reactRouter } from "@react-router/dev/vite";
-import autoprefixer from "autoprefixer";
-import tailwindcss from "tailwindcss";
 import { defineConfig } from "vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 
@@ -19,11 +17,6 @@ export default defineConfig(({ isSsrBuild }) => ({
           },
         }
       : undefined,
-  },
-  css: {
-    postcss: {
-      plugins: [tailwindcss, autoprefixer],
-    },
   },
   ssr: {
     target: "webworker",
@@ -43,12 +36,11 @@ export default defineConfig(({ isSsrBuild }) => ({
     },
   },
   plugins: [
-    vitePluginViteNodeMiniflare({
-      entry: "./workers/app.ts",
-      miniflareOptions: (options) => {
-        options.compatibilityDate = "2024-11-18";
-        options.compatibilityFlags = ["nodejs_compat"];
-      },
+    cloudflareDevProxy({
+      getLoadContext: () => ({
+        VALUE_FROM_CLOUDFLARE: "Hello from Cloudflare",
+        WORDS_OF_THE_DAY: { start: "GREAT", target: "GREET" },
+      }),
     }),
     reactRouter(),
     tsconfigPaths(),
